@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akshay weds Sam</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,700;1,400;1,700&family=Tenor+Sans&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#d4a853;--dark:#0d0a06;--ivory:#fdf8f0;--warm:#c8956a;--deep:#3d1f00;--txt:#2a1500}
+html{scroll-behavior:smooth}
+body{background:var(--dark);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+
+/* ══ SPLASH ══ */
+#splash{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at 50% 60%,#1a1005,#0d0a06);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .9s,visibility .9s;overflow:hidden}
+#splash.exit{opacity:0;visibility:hidden;pointer-events:none}
+.sring{position:absolute;border-radius:50%;border:1px solid rgba(212,168,83,.15);animation:rg 3s ease-in-out infinite}
+.sr1{width:320px;height:320px}.sr2{width:480px;height:480px;animation-delay:.7s}.sr3{width:640px;height:640px;animation-delay:1.4s}
+@keyframes rg{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:.55;transform:scale(1.03)}}
+.dust{position:absolute;border-radius:50%;animation:df linear infinite}
+@keyframes df{0%{opacity:0;transform:translateY(0)}20%{opacity:.8}100%{opacity:0;transform:translateY(-120px)}}
+
+.splash-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 28px;gap:0}
+
+/* photos on splash */
+.sp-photos{display:flex;align-items:flex-end;gap:0;margin-bottom:28px;position:relative}
+.sp-photo{width:88px;height:115px;overflow:hidden;border:2px solid rgba(212,168,83,.5);position:relative}
+.sp-photo:first-child{transform:rotate(-5deg) translateX(6px);box-shadow:-4px 8px 24px rgba(0,0,0,.7);z-index:1}
+.sp-photo:last-child{transform:rotate(5deg) translateX(-6px);box-shadow:4px 8px 24px rgba(0,0,0,.7)}
+.sp-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.sp-heart{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);z-index:5;width:28px;height:28px;background:#0d0a06;border-radius:50%;border:1.5px solid rgba(212,168,83,.5);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--gold)}
+
+.sp-tag{font-size:10px;letter-spacing:7px;text-transform:uppercase;color:var(--gold);font-weight:200;margin-bottom:16px;margin-top:16px;animation:fu .8s .3s both}
+.sp-names{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(48px,12vw,76px);line-height:.9;color:var(--ivory);animation:fu .8s .4s both}
+.sp-weds{display:block;font-family:'Tenor Sans',sans-serif;font-style:normal;font-size:11px;letter-spacing:10px;text-transform:uppercase;color:var(--gold);margin:14px 0 4px}
+.sp-date{font-family:'Tenor Sans',sans-serif;font-size:14px;letter-spacing:4px;color:rgba(253,248,240,.65);animation:fu .8s .6s both;margin-top:4px}
+.gline{display:flex;align-items:center;gap:12px;margin:18px auto;width:200px;animation:fu .8s .5s both}
+.gl{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--gold))}.gr{flex:1;height:1px;background:linear-gradient(to left,transparent,var(--gold))}.gd{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+.sp-btn{position:relative;overflow:hidden;margin-top:24px;padding:15px 48px;background:transparent;border:1px solid var(--gold);color:var(--gold);cursor:pointer;font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:6px;text-transform:uppercase;transition:color .4s;animation:fu .8s .9s both}
+.sp-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold),var(--warm));transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.4,0,.2,1);z-index:-1}
+.sp-btn:hover{color:var(--dark)}.sp-btn:hover::before{transform:scaleX(1)}
+
+/* ══ MAIN ══ */
+#main{opacity:0;transition:opacity 1s ease .2s}
+#main.show{opacity:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 24px;display:flex;align-items:center;justify-content:center;background:linear-gradient(to bottom,rgba(13,10,6,.95),transparent);pointer-events:none}
+.nav-logo{font-family:'Bodoni Moda',serif;font-style:italic;font-size:20px;color:var(--gold)}
+
+/* HERO */
+.hero{min-height:100vh;background:radial-gradient(ellipse at 50% 40%,#1e140a,#0d0a06);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 80px;position:relative;overflow:hidden}
+.hring{position:absolute;border-radius:50%;border:1px solid rgba(212,168,83,.08)}
+.hr1{width:700px;height:700px;top:50%;left:50%;transform:translate(-50%,-50%);border-color:rgba(212,168,83,.12)}
+.hr2{width:950px;height:950px;top:50%;left:50%;transform:translate(-50%,-50%)}
+.hglow{position:absolute;width:600px;height:600px;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(212,168,83,.07) 0%,transparent 70%);pointer-events:none}
+.corner{position:absolute;width:120px;height:120px;opacity:.45}
+.c-tl{top:0;left:0}.c-tr{top:0;right:0;transform:scaleX(-1)}.c-bl{bottom:0;left:0;transform:scaleY(-1)}.c-br{bottom:0;right:0;transform:scale(-1,-1)}
+
+/* HERO PHOTOS */
+.hero-couple{display:flex;align-items:flex-end;justify-content:center;gap:18px;margin-bottom:32px;animation:fu 1s .3s both}
+.hphoto{position:relative;overflow:hidden;border:1.5px solid rgba(212,168,83,.45);box-shadow:0 16px 50px rgba(0,0,0,.65)}
+.hphoto.groom{width:120px;height:160px;transform:rotate(-3deg)}
+.hphoto.bride{width:120px;height:160px;transform:rotate(3deg)}
+.hphoto img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.hphoto-lbl{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(13,10,6,.92),transparent);padding:18px 6px 7px;font-family:'Tenor Sans',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);text-align:center}
+.hand{display:flex;flex-direction:column;align-items:center;gap:6px;padding-bottom:14px}
+.handline{width:1px;height:28px;background:linear-gradient(to bottom,transparent,rgba(212,168,83,.5),transparent)}
+.handsym{font-family:'Bodoni Moda',serif;font-style:italic;font-size:36px;color:var(--gold);line-height:1}
+
+.htag{font-size:10px;letter-spacing:8px;text-transform:uppercase;color:var(--gold);font-weight:200;margin-bottom:14px;animation:fu 1s .5s both}
+.hnames{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(56px,14vw,96px);color:var(--ivory);line-height:.88;text-shadow:0 0 100px rgba(212,168,83,.2);animation:fu 1s .6s both}
+.hweds{display:block;font-family:'Tenor Sans',sans-serif;font-style:normal;font-size:11px;letter-spacing:10px;text-transform:uppercase;color:var(--gold);margin:16px 0 4px}
+.hdiv{display:flex;align-items:center;gap:16px;margin:18px auto;width:200px;animation:fu 1s .8s both}
+.hdate{font-family:'Tenor Sans',sans-serif;font-size:clamp(14px,3.5vw,20px);letter-spacing:3px;color:rgba(253,248,240,.85);animation:fu 1s .9s both}
+.hplace{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:rgba(212,168,83,.7);margin-top:8px;font-weight:200;animation:fu 1s 1s both}
+.hquote{font-family:'Bodoni Moda',serif;font-style:italic;font-size:15px;color:rgba(253,248,240,.38);max-width:300px;line-height:1.8;margin-top:22px;animation:fu 1s 1.1s both}
+.scue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;animation:fu 1s 1.5s both;cursor:pointer}
+.scue span{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:rgba(212,168,83,.45)}
+.sbar{width:1px;height:44px;background:linear-gradient(to bottom,var(--gold),transparent);animation:sp 2s ease-in-out infinite}
+@keyframes sp{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* SECTIONS */
+.sec{padding:80px 24px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.lite{background:var(--ivory)}.drk{background:radial-gradient(ellipse at 50% 50%,#1a1208,#0d0a06)}
+.eyebrow{font-size:9px;letter-spacing:7px;text-transform:uppercase;color:var(--gold);font-weight:200;margin-bottom:10px}
+.lite .eyebrow{color:var(--warm)}
+.sectitle{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(30px,7vw,46px);color:var(--ivory);margin-bottom:6px}
+.lite .sectitle{color:var(--txt)}
+.secquote{font-family:'Bodoni Moda',serif;font-style:italic;font-size:14px;color:rgba(212,168,83,.55);margin-bottom:26px;max-width:300px;line-height:1.7}
+.lite .secquote{color:rgba(61,31,0,.45)}
+.sdiv{display:flex;align-items:center;gap:12px;margin:10px auto 30px;width:150px}
+.sl{flex:1;height:1px;background:linear-gradient(to right,transparent,rgba(212,168,83,.45))}.sr2d{flex:1;height:1px;background:linear-gradient(to left,transparent,rgba(212,168,83,.45))}.sd{width:5px;height:5px;background:var(--gold);transform:rotate(45deg);flex-shrink:0}
+.lite .sl{background:linear-gradient(to right,transparent,rgba(200,149,106,.45))}.lite .sr2d{background:linear-gradient(to left,transparent,rgba(200,149,106,.45))}.lite .sd{background:var(--warm)}
+
+/* PROFILE CARDS */
+.profiles{display:flex;gap:14px;width:100%;max-width:480px;justify-content:center;flex-wrap:wrap}
+.pcard{flex:1;min-width:160px;max-width:210px;border:1px solid rgba(212,168,83,.2);overflow:hidden;transition:transform .3s,box-shadow .3s}
+.pcard:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 0 1px rgba(212,168,83,.3)}
+.pcard img{width:100%;height:260px;object-fit:cover;object-position:top center;display:block}
+.pcinfo{padding:16px 12px;background:rgba(13,10,6,.92);display:flex;flex-direction:column;align-items:center;gap:3px}
+.pcrole{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(212,168,83,.55);font-weight:200}
+.pcname{font-family:'Bodoni Moda',serif;font-style:italic;font-size:22px;color:var(--ivory)}
+.pcdesc{font-size:11px;font-weight:300;color:rgba(253,248,240,.45);letter-spacing:1px}
+.pdiv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 6px}
+.pdl{width:1px;height:55px;background:linear-gradient(to bottom,transparent,rgba(212,168,83,.35),transparent)}
+.pds{font-family:'Bodoni Moda',serif;font-style:italic;font-size:26px;color:var(--gold)}
+
+/* DETAILS */
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(212,168,83,.15);width:100%;max-width:480px}
+.dcard{background:var(--ivory);padding:26px 14px;display:flex;flex-direction:column;align-items:center;gap:7px;transition:background .25s,transform .3s;cursor:default;position:relative;overflow:hidden}
+.dcard::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(to right,transparent,var(--warm),transparent);transform:scaleX(0);transition:transform .3s}
+.dcard:hover{background:#fff8ee;transform:translateY(-3px)}.dcard:hover::after{transform:scaleX(1)}
+.dicon{font-size:24px}.dlbl{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--warm);font-weight:200}
+.dval{font-family:'Bodoni Moda',serif;font-style:italic;font-size:19px;color:var(--txt);line-height:1.2}.dsub{font-size:10px;letter-spacing:1px;color:#a07050;font-weight:300}
+
+/* COUNTDOWN */
+.cdrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:440px}
+.cdbox{border:1px solid rgba(212,168,83,.2);padding:20px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;transition:border-color .3s}
+.cdbox:hover{border-color:var(--gold)}
+.cdn{font-family:'Bodoni Moda',serif;font-size:38px;font-weight:700;color:var(--gold);line-height:1}.cdl{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(212,168,83,.55);font-weight:200}
+.gbtn{position:relative;overflow:hidden;margin-top:26px;padding:14px 42px;background:transparent;border:1px solid var(--gold);color:var(--gold);cursor:pointer;font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:6px;text-transform:uppercase;transition:color .35s}
+.gbtn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold),var(--warm));transform:translateX(-100%);transition:transform .35s cubic-bezier(.4,0,.2,1);z-index:-1}
+.gbtn:hover{color:var(--dark)}.gbtn:hover::before{transform:translateX(0)}
+.cdmsg{font-size:11px;letter-spacing:2px;color:rgba(212,168,83,.55);margin-top:10px;min-height:16px;text-align:center}
+
+/* STORY */
+.slist{width:100%;max-width:440px}
+.srow{display:flex;gap:18px;align-items:flex-start;padding:20px 0;border-bottom:1px solid rgba(200,149,106,.12);text-align:left}
+.srow:last-child{border:none}
+.sico{flex-shrink:0;width:42px;height:42px;background:linear-gradient(135deg,var(--warm),var(--deep));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;margin-top:2px;box-shadow:0 4px 14px rgba(200,149,106,.3)}
+.syr{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--warm);margin-bottom:3px}
+.shd{font-family:'Bodoni Moda',serif;font-style:italic;font-size:19px;color:var(--txt);margin-bottom:4px}
+.sp2{font-size:13px;font-weight:300;line-height:1.85;color:#7a5535}
+
+/* VENUE */
+.vwrap{width:100%;max-width:480px;border:1px solid rgba(212,168,83,.2)}
+.vhead{padding:24px;display:flex;flex-direction:column;align-items:center;gap:5px;background:rgba(212,168,83,.06);border-bottom:1px solid rgba(212,168,83,.15)}
+.vnm{font-family:'Bodoni Moda',serif;font-style:italic;font-size:22px;color:var(--ivory)}.vaddr{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(212,168,83,.55);font-weight:200}
+.mstatic{position:relative;height:210px;background:linear-gradient(135deg,#1a1510,#0f0c08);overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,168,83,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(212,168,83,.06) 1px,transparent 1px);background-size:38px 38px}
+.mroads{position:absolute;inset:0}
+.mpin{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;animation:pb 2s ease-in-out infinite}
+@keyframes pb{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.mpinbox{width:46px;height:46px;background:linear-gradient(135deg,var(--gold),var(--warm));border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(212,168,83,.4)}
+.mpini{transform:rotate(45deg);font-size:19px}
+.mshad{width:18px;height:5px;background:rgba(0,0,0,.4);border-radius:50%;margin-top:5px;animation:ms 2s ease-in-out infinite}
+@keyframes ms{0%,100%{transform:scaleX(1);opacity:.4}50%{transform:scaleX(.6);opacity:.2}}
+.mlbl{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(13,10,6,.85);border:1px solid rgba(212,168,83,.3);padding:7px 16px;font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.mpulse{position:absolute;top:50%;left:50%;width:76px;height:76px;border-radius:50%;border:1px solid rgba(212,168,83,.3);transform:translate(-50%,-50%);animation:mr 2.5s ease-out infinite}
+.mpulse:nth-child(2){animation-delay:.6s}.mpulse:nth-child(3){animation-delay:1.2s}
+@keyframes mr{0%{opacity:.8;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.5)}}
+.vbtns{display:grid;grid-template-columns:1fr 1fr;background:rgba(212,168,83,.1);gap:1px}
+.vbtn{padding:14px 8px;background:rgba(13,10,6,.95);border:none;cursor:pointer;font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);transition:background .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.vbtn:hover{background:rgba(212,168,83,.1)}
+
+/* RSVP */
+.rcard{width:100%;max-width:440px;border:1px solid rgba(200,149,106,.25);padding:40px 26px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.rq{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(17px,4.5vw,23px);color:var(--txt);text-align:center;line-height:1.6}
+.rdl{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--warm);font-weight:200}
+.rbtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.ibtn{padding:13px 32px;background:transparent;border:1px solid rgba(200,149,106,.5);color:var(--warm);cursor:pointer;font-family:'Tenor Sans',sans-serif;font-size:10px;letter-spacing:5px;text-transform:uppercase;transition:background .25s}
+.ibtn:hover{background:rgba(200,149,106,.08)}
+.ibtn.fill{background:linear-gradient(135deg,var(--warm),var(--deep));color:var(--ivory);border-color:transparent}
+
+/* FOOTER */
+.footer{background:radial-gradient(ellipse at 50% 0%,#1e1408,#0d0a06);padding:60px 24px 44px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.ftphotos{display:flex;gap:10px;margin-bottom:6px}
+.ftphoto{width:58px;height:72px;overflow:hidden;border:1px solid rgba(212,168,83,.35)}
+.ftphoto img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.ftbig{font-family:'Bodoni Moda',serif;font-style:italic;font-size:46px;color:var(--ivory)}
+.ftline{width:130px;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent)}
+.ftnote{font-size:10px;letter-spacing:6px;text-transform:uppercase;color:rgba(212,168,83,.45);font-weight:200}
+.ftq{font-family:'Bodoni Moda',serif;font-style:italic;font-size:15px;color:rgba(212,168,83,.35);max-width:270px;line-height:1.8}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(5,2,0,.82);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;backdrop-filter:blur(6px)}
+.overlay.on{opacity:1;visibility:visible}
+.modal{background:var(--ivory);width:90%;max-width:320px;padding:44px 28px;display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center;border-top:2px solid var(--gold);transform:translateY(22px) scale(.96);transition:transform .35s}
+.overlay.on .modal{transform:translateY(0) scale(1)}
+.mico{font-size:48px}.mttl{font-family:'Bodoni Moda',serif;font-style:italic;font-size:27px;color:var(--txt)}
+.mtxt{font-size:14px;font-weight:300;line-height:1.8;color:#7a5535}.mq{font-family:'Bodoni Moda',serif;font-style:italic;font-size:13px;color:rgba(200,149,106,.65)}
+
+/* PETALS */
+.petal{position:fixed;pointer-events:none;z-index:400;opacity:0;border-radius:50% 0;animation:pf linear infinite}
+@keyframes pf{0%{opacity:0;transform:translateY(-10px) rotate(0)}10%{opacity:.8}90%{opacity:.2}100%{opacity:0;transform:translateY(105vh) rotate(520deg)}}
+@keyframes fu{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.rev{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.rev.vis{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- ══ SPLASH ══ -->
+<div id="splash">
+  <div class="sring sr1"></div><div class="sring sr2"></div><div class="sring sr3"></div>
+  <div class="splash-inner">
+    <div class="sp-photos">
+      <div class="sp-photo"><img src="https://i.imgur.com/Hk0cU3N.jpeg" alt="Akshay"></div>
+      <div class="sp-heart">♥</div>
+      <div class="sp-photo"><img src="https://i.imgur.com/mt5umy6.png" alt="Sam"></div>
+    </div>
+    <div class="sp-tag">✦ &nbsp; a wedding invitation &nbsp; ✦</div>
+    <div class="sp-names">
+      Akshay
+      <span class="sp-weds">weds</span>
+      Sam
+    </div>
+    <div class="gline"><div class="gl"></div><div class="gd"></div><div class="gr"></div></div>
+    <div class="sp-date">Saturday · 11 April 2026</div>
+    <button class="sp-btn" onclick="openInvite()">Open Invitation &nbsp;✦</button>
+  </div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div id="main">
+  <nav><div class="nav-logo">A &nbsp;✦&nbsp; S</div></nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hring hr1"></div><div class="hring hr2"></div><div class="hglow"></div>
+    <svg class="corner c-tl" viewBox="0 0 120 120" fill="none"><path d="M0,0 Q60,0 60,60" stroke="rgba(212,168,83,.3)" stroke-width="1" fill="none"/><path d="M0,0 Q40,0 40,40" stroke="rgba(212,168,83,.18)" stroke-width="1" fill="none"/><circle cx="7" cy="7" r="2.5" fill="rgba(212,168,83,.4)"/><circle cx="17" cy="17" r="1.8" fill="rgba(212,168,83,.3)"/><circle cx="28" cy="7" r="1.3" fill="rgba(212,168,83,.22)"/><circle cx="7" cy="28" r="1.3" fill="rgba(212,168,83,.22)"/></svg>
+    <svg class="corner c-tr" viewBox="0 0 120 120" fill="none"><path d="M0,0 Q60,0 60,60" stroke="rgba(212,168,83,.3)" stroke-width="1" fill="none"/><path d="M0,0 Q40,0 40,40" stroke="rgba(212,168,83,.18)" stroke-width="1" fill="none"/><circle cx="7" cy="7" r="2.5" fill="rgba(212,168,83,.4)"/><circle cx="17" cy="17" r="1.8" fill="rgba(212,168,83,.3)"/></svg>
+    <svg class="corner c-bl" viewBox="0 0 120 120" fill="none"><path d="M0,0 Q60,0 60,60" stroke="rgba(212,168,83,.3)" stroke-width="1" fill="none"/><circle cx="7" cy="7" r="2.5" fill="rgba(212,168,83,.4)"/></svg>
+    <svg class="corner c-br" viewBox="0 0 120 120" fill="none"><path d="M0,0 Q60,0 60,60" stroke="rgba(212,168,83,.3)" stroke-width="1" fill="none"/><circle cx="7" cy="7" r="2.5" fill="rgba(212,168,83,.4)"/></svg>
+
+    <div class="hero-couple">
+      <div class="hphoto groom">
+        <img src="https://i.imgur.com/Hk0cU3N.jpeg" alt="Akshay" crossorigin="anonymous">
+        <div class="hphoto-lbl">Akshay</div>
+      </div>
+      <div class="hand">
+        <div class="handline"></div>
+        <div class="handsym">&amp;</div>
+        <div class="handline"></div>
+      </div>
+      <div class="hphoto bride">
+        <img src="https://i.imgur.com/mt5umy6.png" alt="Sam" crossorigin="anonymous">
+        <div class="hphoto-lbl">Sam</div>
+      </div>
+    </div>
+
+    <div class="htag">✦ &nbsp; together forever &nbsp; ✦</div>
+    <div class="hnames">Akshay<span class="hweds">weds</span>Sam</div>
+    <div class="hdiv"><div class="gl"></div><div class="gd"></div><div class="gr"></div></div>
+    <div class="hdate rev">Saturday, April 11 · 2026</div>
+    <div class="hplace rev">Sodashapalli · Telangana, India</div>
+    <div class="hquote rev">"Two souls, one destiny — written in the stars long before they met."</div>
+    <div class="scue" onclick="document.getElementById('det').scrollIntoView({behavior:'smooth'})">
+      <span>discover</span><div class="sbar"></div>
+    </div>
+  </section>
+
+  <!-- COUPLE PROFILES -->
+  <section class="sec drk">
+    <p class="eyebrow rev">✦ the couple ✦</p>
+    <h2 class="sectitle rev">Meet the Pair</h2>
+    <p class="secquote rev">"Every love story is beautiful, but ours is my favourite."</p>
+    <div class="sdiv rev"><div class="sl"></div><div class="sd"></div><div class="sr2d"></div></div>
+    <div class="profiles rev">
+      <div class="pcard">
+        <img src="https://i.imgur.com/Hk0cU3N.jpeg" alt="Akshay" crossorigin="anonymous">
+        <div class="pcinfo"><div class="pcrole">The Groom</div><div class="pcname">Akshay</div><div class="pcdesc">Charming · Devoted · Loving</div></div>
+      </div>
+      <div class="pdiv"><div class="pdl"></div><div class="pds">♥</div><div class="pdl"></div></div>
+      <div class="pcard">
+        <img src="https://i.imgur.com/mt5umy6.png" alt="Sam" crossorigin="anonymous">
+        <div class="pcinfo"><div class="pcrole">The Bride</div><div class="pcname">Sam</div><div class="pcdesc">Graceful · Radiant · Joyful</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETAILS -->
+  <section class="sec lite" id="det">
+    <p class="eyebrow rev">✦ the celebration ✦</p>
+    <h2 class="sectitle rev">Ceremony Details</h2>
+    <p class="secquote rev">"A day to remember for a lifetime."</p>
+    <div class="sdiv rev"><div class="sl"></div><div class="sd"></div><div class="sr2d"></div></div>
+    <div class="dgrid rev">
+      <div class="dcard"><div class="dicon">🌸</div><div class="dlbl">Date</div><div class="dval">Saturday<br>11 April 2026</div></div>
+      <div class="dcard"><div class="dicon">🕖</div><div class="dlbl">Time</div><div class="dval">6:00 PM</div><div class="dsub">Doors open 5:30 PM</div></div>
+      <div class="dcard"><div class="dicon">🪔</div><div class="dlbl">Ceremony</div><div class="dval">Main Mandap<br>Hall A</div><div class="dsub">Ground Floor</div></div>
+      <div class="dcard"><div class="dicon">🥂</div><div class="dlbl">Reception</div><div class="dval">Banquet Hall<br>Hall B</div><div class="dsub">First Floor · 8 PM</div></div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="sec drk">
+    <p class="eyebrow rev">✦ counting down ✦</p>
+    <h2 class="sectitle rev">Days Until Forever</h2>
+    <p class="secquote rev">"The best is yet to come."</p>
+    <div class="sdiv rev"><div class="sl"></div><div class="sd"></div><div class="sr2d"></div></div>
+    <div class="cdrow rev">
+      <div class="cdbox"><div class="cdn" id="cd-d">--</div><div class="cdl">Days</div></div>
+      <div class="cdbox"><div class="cdn" id="cd-h">--</div><div class="cdl">Hours</div></div>
+      <div class="cdbox"><div class="cdn" id="cd-m">--</div><div class="cdl">Mins</div></div>
+      <div class="cdbox"><div class="cdn" id="cd-s">--</div><div class="cdl">Secs</div></div>
+    </div>
+    <button class="gbtn rev" onclick="setAlert()">🔔 &nbsp; Remind Me</button>
+    <div class="cdmsg" id="cd-msg"></div>
+  </section>
+
+  <!-- STORY -->
+  <section class="sec lite">
+    <p class="eyebrow rev">✦ our journey ✦</p>
+    <h2 class="sectitle rev">A Love Story</h2>
+    <p class="secquote rev">"In all the world, there is no heart for me like yours."</p>
+    <div class="sdiv rev"><div class="sl"></div><div class="sd"></div><div class="sr2d"></div></div>
+    <div class="slist">
+      <div class="srow rev"><div class="sico">👀</div><div><div class="syr">The Beginning</div><div class="shd">First Hello</div><p class="sp2">In a room full of people, their eyes found each other — and somehow, the noise faded away. Some meetings are written by fate.</p></div></div>
+      <div class="srow rev"><div class="sico">💛</div><div><div class="syr">Friendship & More</div><div class="shd">Falling in Love</div><p class="sp2">What began as conversations turned into confessions. Love doesn't find you — it quietly grows between two people who choose each other every single day.</p></div></div>
+      <div class="srow rev"><div class="sico">💍</div><div><div class="syr">The Proposal</div><div class="shd">She Said Yes</div><p class="sp2">With a heart full of love and a ring in hand, Akshay asked — and Sam's smile said everything before the words could. Their forever had begun.</p></div></div>
+      <div class="srow rev"><div class="sico">🌟</div><div><div class="syr">April 11, 2026</div><div class="shd">The Wedding</div><p class="sp2">Surrounded by family and friends, they stand at the threshold of a beautiful new life together. You are invited to witness this magic.</p></div></div>
+    </div>
+  </section>
+
+  <!-- VENUE -->
+  <section class="sec drk">
+    <p class="eyebrow rev">✦ find us here ✦</p>
+    <h2 class="sectitle rev">The Venue</h2>
+    <p class="secquote rev">"Where two hearts become one."</p>
+    <div class="sdiv rev"><div class="sl"></div><div class="sd"></div><div class="sr2d"></div></div>
+    <div class="vwrap rev">
+      <div class="vhead"><div class="vnm">🪔 Sodashapalli Celebrations</div><div class="vaddr">Sodashapalli · Telangana, India</div></div>
+      <div class="mstatic" onclick="window.open('https://maps.app.goo.gl/vQHmnBJHSRfFJixf9','_blank')">
+        <div class="mgrid"></div>
+        <svg class="mroads" viewBox="0 0 500 210" preserveAspectRatio="xMidYMid slice">
+          <line x1="0" y1="105" x2="500" y2="105" stroke="rgba(212,168,83,.12)" stroke-width="8"/>
+          <line x1="250" y1="0" x2="250" y2="210" stroke="rgba(212,168,83,.12)" stroke-width="8"/>
+          <line x1="0" y1="52" x2="500" y2="52" stroke="rgba(212,168,83,.07)" stroke-width="4"/>
+          <line x1="0" y1="158" x2="500" y2="158" stroke="rgba(212,168,83,.07)" stroke-width="4"/>
+          <line x1="125" y1="0" x2="125" y2="210" stroke="rgba(212,168,83,.07)" stroke-width="4"/>
+          <line x1="375" y1="0" x2="375" y2="210" stroke="rgba(212,168,83,.07)" stroke-width="4"/>
+        </svg>
+        <div class="mpulse"></div><div class="mpulse"></div><div class="mpulse"></div>
+        <div class="mpin"><div class="mpinbox"><div class="mpini">🏛</div></div><div class="mshad"></div></div>
+        <div class="mlbl">📍 Sodashapalli, Telangana</div>
+      </div>
+      <div class="vbtns">
+        <button class="vbtn" onclick="window.open('https://maps.app.goo.gl/vQHmnBJHSRfFJixf9','_blank')">🗺 Google Maps</button>
+        <button class="vbtn" onclick="window.open('https://maps.apple.com/?daddr=Sodashapalli,Telangana','_blank')">📍 Apple Maps</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="sec lite">
+    <p class="eyebrow rev">✦ kindly respond ✦</p>
+    <h2 class="sectitle rev">Will You Join Us?</h2>
+    <p class="secquote rev">"A celebration is nothing without those we love."</p>
+    <div class="sdiv rev"><div class="sl"></div><div class="sd"></div><div class="sr2d"></div></div>
+    <div class="rcard rev">
+      <p class="rq">We joyfully invite you to be part of our most precious day.</p>
+      <div class="rdl">Please reply by · 1 April 2026</div>
+      <div class="rbtns">
+        <button class="ibtn fill" onclick="rsvp(true)">✓ &nbsp; Joyfully Accept</button>
+        <button class="ibtn" onclick="rsvp(false)">✗ &nbsp; Regretfully Decline</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="ftphotos">
+      <div class="ftphoto"><img src="https://i.imgur.com/Hk0cU3N.jpeg" alt="Akshay" crossorigin="anonymous"></div>
+      <div class="ftphoto"><img src="https://i.imgur.com/mt5umy6.png" alt="Sam" crossorigin="anonymous"></div>
+    </div>
+    <div class="ftbig">Akshay &amp; Sam</div>
+    <div class="ftline"></div>
+    <div class="ftnote">✦ &nbsp; 11 April 2026 &nbsp;·&nbsp; Sodashapalli &nbsp; ✦</div>
+    <div class="ftq">"And so the adventure begins…"</div>
+  </footer>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="closeM(event)">
+  <div class="modal">
+    <div class="mico" id="mico">🌸</div>
+    <div class="mttl" id="mttl">Thank You!</div>
+    <p class="mtxt" id="mtxt">We look forward to celebrating with you.</p>
+    <p class="mq" id="mq">"Love is sweeter when shared."</p>
+    <button class="ibtn fill" style="margin-top:10px" onclick="document.getElementById('overlay').classList.remove('on')">Close</button>
+  </div>
+</div>
+
+<script>
+const WD = new Date('2026-04-11T18:00:00');
+
+function openInvite(){
+  document.getElementById('splash').classList.add('exit');
+  document.getElementById('main').classList.add('show');
+  startCD(); petals(); initRev();
+}
+
+function startCD(){
+  function t(){
+    const d=WD-new Date();
+    if(d<=0){['d','h','m','s'].forEach(x=>document.getElementById('cd-'+x).textContent='00');return;}
+    document.getElementById('cd-d').textContent=String(Math.floor(d/864e5)).padStart(2,'0');
+    document.getElementById('cd-h').textContent=String(Math.floor(d%864e5/36e5)).padStart(2,'0');
+    document.getElementById('cd-m').textContent=String(Math.floor(d%36e5/6e4)).padStart(2,'0');
+    document.getElementById('cd-s').textContent=String(Math.floor(d%6e4/1e3)).padStart(2,'0');
+  }
+  t();setInterval(t,1000);
+}
+
+function setAlert(){
+  const el=document.getElementById('cd-msg');
+  if(!('Notification' in window)){el.textContent='💡 Save April 11, 2026 in your calendar!';return;}
+  Notification.requestPermission().then(p=>{
+    if(p==='granted'){
+      const d=WD-new Date();
+      if(d>0)setTimeout(()=>new Notification('💍 Akshay weds Sam — Today!',{body:'Ceremony at 6:00 PM · Sodashapalli, Telangana'}),d);
+      el.textContent='🔔 Alert set for April 11, 2026!';
+    }else el.textContent='💡 Save April 11, 2026 in your calendar!';
+  });
+}
+
+function rsvp(y){
+  document.getElementById('mico').textContent=y?'🌹':'🥀';
+  document.getElementById('mttl').textContent=y?'We\'re Overjoyed!':'We\'ll Miss You';
+  document.getElementById('mtxt').textContent=y?'Your presence will make our day complete. See you on April 11th! 💕':'Thank you for letting us know. You\'ll always be in our hearts. 💌';
+  document.getElementById('mq').textContent=y?'"The more the merrier — especially in love!"':'"Distance cannot dim the warmth we feel for you."';
+  document.getElementById('overlay').classList.add('on');
+}
+function closeM(e){if(e.target===document.getElementById('overlay'))document.getElementById('overlay').classList.remove('on');}
+
+function petals(){
+  const c=['#f4d090','#e8c070','#fce8b0','#d4a853','#f0d89a'];
+  for(let i=0;i<20;i++){
+    const p=document.createElement('div');p.className='petal';
+    const s=5+Math.random()*11;
+    p.style.cssText=`width:${s}px;height:${s}px;background:${c[~~(Math.random()*c.length)]};left:${Math.random()*100}%;top:-10px;animation-duration:${10+Math.random()*14}s;animation-delay:${Math.random()*16}s;border-radius:${Math.random()>.5?'50% 0':'50%'}`;
+    document.body.appendChild(p);
+  }
+}
+
+function initRev(){
+  const o=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');o.unobserve(e.target);}});},{threshold:.12});
+  document.querySelectorAll('.rev').forEach(el=>o.observe(el));
+}
+
+// dust on splash
+(function(){
+  const c=['#d4a853','#f0cc80','#c8956a'];
+  for(let i=0;i<24;i++){
+    const d=document.createElement('div');d.className='dust';
+    const s=2+Math.random()*5;
+    d.style.cssText=`width:${s}px;height:${s}px;background:${c[~~(Math.random()*c.length)]};left:${Math.random()*100}%;bottom:${Math.random()*60}%;animation-duration:${4+Math.random()*6}s;animation-delay:${Math.random()*8}s;position:absolute`;
+    document.getElementById('splash').appendChild(d);
+  }
+})();
+</script>
+</body>
+</html>
